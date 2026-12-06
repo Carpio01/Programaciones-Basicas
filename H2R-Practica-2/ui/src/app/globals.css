@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.workspace{display:grid;grid-template-columns:260px 1fr;min-height:100vh;background:#f6f7fb;color:#28243c;font:16px/1.5 Arial}
+.workspace aside,.workspace section{display:flex;flex-direction:column;gap:16px;padding:28px;min-width:0}
+.workspace aside{background:white;border-right:1px solid #e1dfeb}
+.workspace section{width:100%;max-width:1040px;margin:auto;min-height:100vh}
+.workspace strong,.workspace button,.workspace header,.workspace form{display:flex;align-items:center;gap:10px}
+.workspace article strong{display:inline;font-size:inherit;color:inherit}
+.workspace strong,.workspace h1{font-size:24px;font-weight:bold;flex:1}
+.workspace small{color:#69667d;font-size:11px;letter-spacing:1.3px}
+.workspace button{font-size:14px;border-radius:10px;background:#f3f2f8;padding:11px 14px;cursor:pointer}
+.workspace .primary{background:#7435dc;color:white;justify-content:center}
+.workspace button:hover,.workspace .selected{background:#e8dcff;color:#5023a0}
+.workspace article,.workspace form{background:white;padding:18px 22px;border-radius:16px;border:1px solid #e5e3ee;overflow-wrap:anywhere}
+.workspace .question{background:#f0e9ff}
+.workspace b{color:#6932ba;font-size:14px}
+.workspace blockquote{border-left:3px solid #8554db;padding:8px 14px;background:#f7f6fc;margin-top:14px;font-size:14px}
+.workspace input{flex:1;min-width:0}
+.workspace input::file-selector-button{background:#eee9fc;padding:8px;cursor:pointer}
+.workspace p{margin-top:6px}
+.workspace [role=alert]{color:#b21d36}
+@media(max-width:740px){.workspace{display:block}.workspace header,.workspace form{flex-wrap:wrap}.workspace section{min-height:60vh}}
+.workspace aside strong{flex:none}.workspace aside{padding-bottom:80px}.workspace aside button{overflow-wrap:anywhere}
